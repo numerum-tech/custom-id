@@ -63,7 +63,7 @@ module.exports = function customId(customId) {
     let sufix = customId.sufix ? customId.sufix : '';
 
     if (customId.alphaFirst === true) {
-        var result = prefix + email + firstId + name + lastId + sufix;
+        var result = prefix + name + firstId + email + lastId + sufix;
     } else {
         var result = prefix + firstId + name + lastId + email + sufix;
     }
