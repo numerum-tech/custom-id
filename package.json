@@ -11,13 +11,19 @@
     "description": "A tiny, unique but customizable,🤠 human-friendly but secure, encrypted but beautiful,🐱‍🐉intuitive string ID generator for JavaScript 🎉🎉",
     "version": "1.2.2",
     "main": "index.js",
+    "types": "index.d.ts",
+    "engines": {
+        "node": ">=12.0.0"
+    },
     "repository": {
         "type": "git",
         "url": "git+https://github.com/numerum-tech/custom-id.git"
     },
     "license": "MIT",
     "scripts": {
-        "test": "jest"
+        "test": "jest",
+        "prepublishOnly": "npm test",
+        "release": "npm test && npm publish"
     },
     "keywords": [
         "custom id",
@@ -35,8 +41,7 @@
         "transaction key"
     ],
     "dependencies": {
-        "math-random": "^2.0.1",
-        "user": "^0.0.0"
+        "math-random": "^2.0.1"
     },
     "devDependencies": {
         "jest": "^29.7.0"

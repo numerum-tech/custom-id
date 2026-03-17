@@ -1,20 +1,25 @@
 "use strict";
 var cryptoRandom = require("math-random");
 
+// Human-friendly alphabets: digits for ref-like segments, letters for name/email.
+// CSPRNG is used so IDs are unguessable and collision-resistant.
+var HUMAN_DIGITS = "0123456789";
+var HUMAN_LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
 function idGenerate() {
     var length =
         arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 12;
     var scope =
         arguments.length > 1 && arguments[1] !== undefined
             ? arguments[1]
-            : "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+            : HUMAN_LETTERS + HUMAN_DIGITS;
     if (typeof length !== "number") throw new Error("length must be a number");
     if (typeof scope !== "string") throw new Error("scope must be a string");
     var str = "";
     var l = scope.length;
 
     for (var i = 0; i < length; i++) {
-        str += scope.charAt(Math.floor(Math.random() * l));
+        str += scope.charAt(Math.floor(cryptoRandom() * l));
     }
 
     return str;
@@ -26,15 +31,11 @@ module.exports = function customId(customId) {
             "Custom Id expects an object as the argument. Make sure all values of that object are string."
         );
     }
-    let multiply = customId.uniqueId || 97232;
-    let crypticNotSecure = Math.floor(Math.random() * multiply);
-    let crypticSecureFun = cryptoRandom() * multiply;
-    let crypticSecure = Math.floor(crypticSecureFun);
     let length = customId.randomLength || 2;
-    let firstId = idGenerate(
-        length,
-        crypticSecure.toString() || crypticNotSecure.toString()
-    );
+    // uniqueId is accepted for backward compatibility but no longer used; entropy comes from CSPRNG.
+    // Numeric segments use digits only: readable and standard for payment/bill refs.
+    let firstId = idGenerate(length, HUMAN_DIGITS);
+    let lastId = idGenerate(length, HUMAN_DIGITS);
 
     if (customId.name) {
         var name = idGenerate(
@@ -42,7 +43,7 @@ module.exports = function customId(customId) {
             customId.name.replace(/[^a-zA-Z0-9]/g, "").toString() || ""
         );
     } else {
-        var name = idGenerate(length, "ABCDEFGHIJKLMNOPQRSTUVXYZ");
+        var name = idGenerate(length, HUMAN_LETTERS);
     }
 
     if (customId.email) {
@@ -51,13 +52,8 @@ module.exports = function customId(customId) {
             customId.email.replace(/[^a-zA-Z0-9]/g, "").toString() || ""
         );
     } else {
-        var email = idGenerate(length, "ABCDEFGHIJKLMNOPQRSTUVXYZ");
+        var email = idGenerate(length, HUMAN_LETTERS);
     }
-
-    let lastId = idGenerate(
-        length,
-        crypticSecure.toString() || crypticNotSecure.toString()
-    );
 
     let prefix = customId.prefix ? customId.prefix : '';
     let sufix = customId.sufix ? customId.sufix : '';
