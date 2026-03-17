@@ -9,7 +9,7 @@
         }
     ],
     "description": "A tiny, unique but customizable,🤠 human-friendly but secure, encrypted but beautiful,🐱‍🐉intuitive string ID generator for JavaScript 🎉🎉",
-    "version": "1.2.2",
+    "version": "1.3.0",
     "main": "index.js",
     "types": "index.d.ts",
     "engines": {
